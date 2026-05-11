@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FutureLab Connect4</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FutureLab Connect4</p>
+          <h1>Transformer futures, rendered live.</h1>
+        </div>
+        <div class="topbar-actions">
+          <button data-action="reset" class="ghost">Reset</button>
+          <button data-action="smoke-train" class="ghost accent">Smoke train</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <article class="board-card">
+          <div class="board-header">
+            <div>
+              <h2>Main board</h2>
+              <p id="subtitle">Loading state...</p>
+            </div>
+            <div class="mode-switch">
+              <button data-mode="human_vs_ai" class="pill selected">Human vs AI</button>
+              <button data-mode="watch_ai_vs_ai" class="pill">Watch AI vs AI</button>
+            </div>
+          </div>
+
+          <div class="controls-strip">
+            <button data-agent="1" class="chip">Random</button>
+            <button data-agent="2" class="chip">Transformer policy</button>
+            <button data-agent="3" class="chip selected">Transformer imagination</button>
+            <button data-action="toggle-autoplay" class="chip">Autoplay</button>
+          </div>
+
+          <div class="board-wrap">
+            <div id="board" class="board" aria-label="Connect 4 board"></div>
+            <div id="ghosts" class="ghosts"></div>
+            <div id="hoverColumn" class="hover-column"></div>
+          </div>
+
+          <div class="legend">
+            <span>Click a column or press 0 to 6.</span>
+            <span id="status-line">Ready.</span>
+          </div>
+        </article>
+
+        <aside class="side-panel">
+          <section class="panel card">
+            <div class="panel-title">
+              <h3>Policy</h3>
+              <span id="entropyLabel">entropy --</span>
+            </div>
+            <div id="policyBars" class="policy-bars"></div>
+          </section>
+
+          <section class="panel card">
+            <div class="panel-title">
+              <h3>Future prediction</h3>
+              <span id="valueLabel">value --</span>
+            </div>
+            <div id="candidateList" class="candidate-list"></div>
+          </section>
+
+          <section class="panel card compact">
+            <div class="panel-title">
+              <h3>Game state</h3>
+            </div>
+            <dl class="stats">
+              <div><dt>Mode</dt><dd id="modeLabel">--</dd></div>
+              <div><dt>Agent</dt><dd id="agentLabel">--</dd></div>
+              <div><dt>Current player</dt><dd id="playerLabel">--</dd></div>
+              <div><dt>Turn</dt><dd id="turnLabel">--</dd></div>
+              <div><dt>Winner</dt><dd id="winnerLabel">--</dd></div>
+              <div><dt>Checkpoint</dt><dd id="checkpointLabel">--</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
