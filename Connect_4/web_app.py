@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import subprocess
 import threading
 import time
@@ -62,6 +63,7 @@ class FutureLabWebApp:
         self,
         checkpoint_path: Path = DEFAULT_CHECKPOINT_PATH,
         start_mode: str = "human_vs_ai",
+        start_ai_kind: int = 3,
     ) -> None:
         self.runtime = RuntimeConfig(checkpoint_path=checkpoint_path)
         self.device = get_device()
@@ -70,7 +72,7 @@ class FutureLabWebApp:
         self.lock = threading.RLock()
         self.game = Connect4Game()
         self.mode = start_mode
-        self.ai_kind = 3
+        self.ai_kind = start_ai_kind
         self.autoplay = False
         self.human_player = PLAYER_ONE
         self.board_history = [self.game.board.to_array()]
@@ -408,9 +410,14 @@ def serve(
     port: int = 8000,
     checkpoint_path: Path = DEFAULT_CHECKPOINT_PATH,
     start_mode: str = "human_vs_ai",
+    start_ai_kind: int = 3,
     open_browser: bool = True,
 ) -> None:
-    app = FutureLabWebApp(checkpoint_path=checkpoint_path, start_mode=start_mode)
+    app = FutureLabWebApp(
+        checkpoint_path=checkpoint_path,
+        start_mode=start_mode,
+        start_ai_kind=start_ai_kind,
+    )
     bind_host = host
     public_host = host
     if os.name == "posix" and os.environ.get("WSL_DISTRO_NAME") and host in {"127.0.0.1", "localhost"}:
@@ -436,6 +443,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT_PATH)
+    parser.add_argument("--agent", type=int, default=3, choices=[1, 2, 3])
     parser.add_argument("--watch", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--smoke-test", action="store_true")
@@ -450,6 +458,7 @@ def main(argv: list[str] | None = None) -> None:
         port=args.port,
         checkpoint_path=args.checkpoint,
         start_mode="watch_ai_vs_ai" if args.watch else "human_vs_ai",
+        start_ai_kind=args.agent,
         open_browser=not args.no_browser,
     )
 

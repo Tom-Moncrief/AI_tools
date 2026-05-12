@@ -1,0 +1,72 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56719)
+Traceback (most recent call last):
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Users\ro22332\AI_tools\EvoWorld\web_app.py", line 251, in do_GET
+    self._send_json(SESSION.snapshot())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ro22332\AI_tools\EvoWorld\web_app.py", line 227, in _send_json
+    body = json.dumps(payload).encode("utf-8")
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type ndarray is not JSON serializable
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56720)
+Traceback (most recent call last):
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Users\ro22332\AI_tools\EvoWorld\web_app.py", line 251, in do_GET
+    self._send_json(SESSION.snapshot())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ro22332\AI_tools\EvoWorld\web_app.py", line 227, in _send_json
+    body = json.dumps(payload).encode("utf-8")
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "C:\Users\ro22332\AppData\Local\anaconda3\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type ndarray is not JSON serializable
+----------------------------------------

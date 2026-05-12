@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EvoWorld</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">FutureLab EvoWorld</div>
+        <h1>Artificial life lab</h1>
+        <p class="subtitle">Tiny agents, heritable genomes, transformer planning, lineage tracking, and human takeover.</p>
+      </div>
+      <div class="status-pill" id="statusPill">Loading...</div>
+    </header>
+
+    <main class="layout">
+      <section class="world-panel panel">
+        <div class="panel-header">
+          <div>
+            <h2>World</h2>
+            <p>Drag to rotate the globe. Scroll to zoom. Click an agent to inspect it.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="pauseBtn" data-testid="pause-btn">Pause</button>
+            <button id="stepBtn" data-testid="step-btn">Step</button>
+            <button id="autoplayBtn" data-testid="autoplay-btn">Autoplay</button>
+            <button id="resetBtn" data-testid="reset-btn" class="primary">Reset</button>
+          </div>
+        </div>
+        <div class="world-viewport" aria-label="Interactive EvoWorld globe">
+          <canvas id="worldCanvas" class="world-canvas" width="1200" height="1200" data-testid="world-canvas"></canvas>
+        </div>
+        <div class="legend">
+          <span><i class="swatch food"></i>Food</span>
+          <span><i class="swatch agent"></i>Agent</span>
+          <span><i class="swatch selected"></i>Selected</span>
+          <span><i class="swatch human"></i>Human control</span>
+          <span><i class="swatch land"></i>Land</span>
+          <span><i class="swatch ocean"></i>Ocean</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Controls</h2>
+              <p>Live simulation and manual agent control.</p>
+            </div>
+          </div>
+          <div class="stack">
+            <label class="switch">
+              <input type="checkbox" id="humanToggle" />
+              <span>Human control</span>
+            </label>
+            <div class="button-grid">
+              <button data-action="1">Up</button>
+              <button data-action="4">Left</button>
+              <button data-action="0">Stay</button>
+              <button data-action="2">Right</button>
+              <button data-action="3">Down</button>
+              <button data-action="5">Repro</button>
+            </div>
+            <div class="button-grid two">
+              <button id="baselineBtn">Baseline AI</button>
+              <button id="transformerBtn">Transformer AI</button>
+            </div>
+            <div class="training-box">
+              <div class="training-grid">
+                <label>Episodes <input id="trainEpisodes" type="number" min="1" step="1" value="16" /></label>
+                <label>Epochs <input id="trainEpochs" type="number" min="1" step="1" value="1" /></label>
+                <label>Seed <input id="trainSeed" type="number" step="1" value="7" /></label>
+              </div>
+              <div class="button-grid two">
+                <button id="trainStartBtn" class="primary">Start training</button>
+                <button id="trainStopBtn">Stop training</button>
+              </div>
+              <div id="trainingStatus" class="training-status">Training idle.</div>
+            </div>
+            <p class="hint">Keyboard: arrows to move, space to stay, `H` toggle human control, `P` pause, `A` autoplay, `R` reset, `S` step.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Selected agent</h2>
+              <p id="selectedSummary">No agent selected.</p>
+            </div>
+          </div>
+          <div id="agentCard" class="agent-card"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Metrics</h2>
+              <p>Population and evolution summary.</p>
+            </div>
+          </div>
+          <div id="metricsGrid" class="metrics-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Lineages</h2>
+              <p>Root ancestors ranked by survival.</p>
+            </div>
+          </div>
+          <div id="lineageList" class="lineage-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Relationships</h2>
+              <p>Who cooperates with whom over time.</p>
+            </div>
+          </div>
+          <div class="relationship-panel">
+            <svg id="relationshipGraph" class="relationship-graph" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="relationshipList" class="relationship-list"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

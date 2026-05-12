@@ -81,6 +81,34 @@ python play.py
 
 The app starts a localhost server, usually at `http://127.0.0.1:8000`, and opens your browser automatically.
 
+To launch directly into a human-vs-model session:
+
+```bash
+python play_vs_model.py
+```
+
+## Human vs Computer
+
+Use `play_vs_model.py` to play against the trained transformer model.
+
+```bash
+python play_vs_model.py
+```
+
+How it works:
+
+- You play as Player 1 by default.
+- Click a column on the board or press `0` to `6` to drop a piece.
+- The computer replies automatically using the transformer imagination agent.
+- The right panel shows the model's predicted futures, policy probabilities, and confidence.
+- If the checkpoint is missing, the AI still runs with random weights and prints a warning.
+
+You can also switch the computer opponent from inside the web UI:
+
+- `1` = random agent
+- `2` = transformer policy agent
+- `3` = transformer imagination agent
+
 Launch directly in watch mode:
 
 ```bash
@@ -156,6 +184,7 @@ For quick validation, use `--smoke-test` to train for only a few batches.
 - `self_play.py` - self-play trajectories and dataset building
 - `train_world_model.py` - training entry point
 - `play.py` - web UI launcher
+- `play_vs_model.py` - human-vs-model launcher
 - `watch.py` - watch-mode launcher
 - `web_app.py` - HTTP server and backend state machine
 - `web/` - HTML, CSS, and JavaScript frontend

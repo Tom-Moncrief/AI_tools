@@ -41,19 +41,21 @@ class BoardTokenizer:
         context_len = context_len or self.context_len
         if len(boards) == 0:
             raise ValueError("At least one board is required")
-        if len(boards) != len(actions) + 1:
+        if len(actions) == len(boards):
+            if len(actions) > 0 and actions[-1] != 0:
+                raise ValueError("Expected a terminal placeholder action when boards and actions are the same length")
+            actions = actions[:-1]
+        elif len(actions) != len(boards) - 1:
             raise ValueError("Expected boards to contain one more entry than actions")
 
         board_tokens = [self.board_to_tokens(board) for board in boards[-context_len:]]
-        action_tokens = list(actions[-(context_len - 1) :]) if context_len > 1 else []
-        action_tokens = action_tokens + [0]
+        action_tokens = [0] + list(actions[-(context_len - 1) :]) if context_len > 0 else []
         step_count = len(board_tokens)
         step_mask = torch.ones(step_count, dtype=torch.bool)
 
         if step_count < context_len:
             pad_steps = context_len - step_count
             pad_board = torch.zeros((pad_steps, self.rows * self.cols), dtype=torch.long)
-            pad_actions = torch.zeros(pad_steps, dtype=torch.long)
             board_tokens = [*pad_board] + board_tokens
             action_tokens = [0] * pad_steps + action_tokens
             step_mask = torch.cat([torch.zeros(pad_steps, dtype=torch.bool), step_mask], dim=0)
